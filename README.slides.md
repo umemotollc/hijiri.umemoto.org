@@ -1,24 +1,28 @@
-# hijiri
+---
+# Feel free to add content and custom Front Matter to this file.
+# To modify the layout, see https://jekyllrb.com/docs/themes/#overriding-theme-defaults
+author: Hijiri UMEMOTO
+layout: post
+title: スライドの作り方メモ
+---
 
-## Slides
+# スライドの作り方メモ
 
-- [2026-03-01 wikimedia25 (source)](./_slides_src/2026-03-01-wikimedia25.md)
-- [2026-03-01 wikimedia25 (HTML slides)](https://hijiri.umemoto.org/slides/2026-03-01-wikimedia25.html)
-- [2026-11-05 dentsudai (source)](./_slides_src/2026-11-05-dentsudai.md)
-- [2026-11-05 dentsudai (HTML slides)](https://hijiri.umemoto.org/slides/2026-11-05-dentsudai.html)
+## サンプル
 
-## Build slides
+* [2026-03-01 wikimedia25（ソース）](https://www.google.com/search?q=./_slides_src/2026-03-01-wikimedia25.md)
+* [2026-03-01 wikimedia25（HTMLスライド）](https://hijiri.umemoto.org/slides/2026-03-01-wikimedia25.html)
 
-1. Install Marp CLI (one time): `npm install -g @marp-team/marp-cli`
-2. Export HTML: `marp ./_slides_src/2026-03-01-wikimedia25.md -o ./slides/2026-03-01-wikimedia25.html`
+## スライドのビルド
 
-## Commit and push (slides)
+1. Marp CLIをインストールする（初回のみ）: `npm install -g @marp-team/marp-cli`
+2. HTMLを出力する: `marp ./_slides_src/2026-03-01-wikimedia25.md -o ./slides/2026-03-01-wikimedia25.html`
 
-### Recommended (commit source only)
+## コミットとプッシュ
 
-The HTML under `slides/` is generated during the GitHub Pages deployment, so
-you only need to commit the source and assets. The generated files are included
-in the Pages artifact and do not need to be committed.
+### 推奨（ソースのみをコミット）
+
+`slides/` 配下のHTMLはGitHub Pagesのデプロイ時に生成されるため、ソースとアセットのみをコミットすれば十分です。生成されたファイルはPagesアーティファクトに含まれるため、コミットする必要はありません。
 
 ```bash
 git status -sb
@@ -27,10 +31,9 @@ git commit -m "Update slide source"
 git push
 ```
 
-### If you generated HTML locally (optional)
+### ローカルでHTMLを生成した場合（任意）
 
-If you generated `slides/` locally and want to commit it, you must force-add it
-because `slides/` is ignored.
+`slides/` をローカルで生成し、それをコミットしたい場合は、`slides/` が無視（ignore）設定になっているため、強制追加（`-f`）する必要があります。
 
 ```bash
 git status -sb
