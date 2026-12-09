@@ -36,7 +36,7 @@ manifest = {
         "en": ["MATSUMURA Sotojiro Passport 1931, Japan, Tonami Museum of Art"]
     },
     "viewingDirection": "left-to-right",
-    "behavior": ["paged"],
+    "behavior": ["individuals"],
     "items": [],
     "metadata": [
         {
