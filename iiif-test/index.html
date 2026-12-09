@@ -58,6 +58,21 @@
     };
 
     const uvInstance = UV.init("uv", data);
+    uvInstance.on("configure", ({ cb }) => {
+        cb({
+            options: {
+                pagingEnabled: false,
+                saveUserSettings: false
+            },
+            modules: {
+                pagingHeaderPanel: {
+                    options: {
+                        pagingToggleEnabled: false
+                    }
+                }
+            }
+        });
+    });
 
 </script>
 
