@@ -8,16 +8,18 @@ if ! command -v marp >/dev/null 2>&1; then
   exit 1
 fi
 
-input_file="$root_dir/_slides_src/2026-03-01-wikimedia25.md"
-output_file="$root_dir/slides/2026-03-01-wikimedia25.html"
+mkdir -p "$root_dir/slides"
 
-marp --html --output "$output_file" "$input_file"
+for input_file in "$root_dir"/_slides_src/*.md; do
+  [ -f "$input_file" ] || continue
 
-echo "Generated: $output_file"
+  filename="$(basename "$input_file" .md)"
+  html_output="$root_dir/slides/$filename.html"
+  pdf_output="$root_dir/slides/$filename.pdf"
 
-input_file="$root_dir/_slides_src/2026-11-05-dentsudai.md"
-output_file="$root_dir/slides/2026-11-05-dentsudai.html"
+  marp --html --allow-local-files --output "$html_output" "$input_file"
+  marp --pdf --allow-local-files --output "$pdf_output" "$input_file"
 
-marp --html --output "$output_file" "$input_file"
-
-echo "Generated: $output_file"
+  echo "Generated: $html_output"
+  echo "Generated: $pdf_output"
+done

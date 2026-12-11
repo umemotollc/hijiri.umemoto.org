@@ -30,7 +30,7 @@ jobs:
       - name: Install Marp CLI
         run: npm install --global @marp-team/marp-cli
 
-      - name: Build HTML slides
+      - name: Build HTML and PDF slides
         shell: bash
         run: |
           set -euo pipefail
@@ -41,9 +41,11 @@ jobs:
             [ -f "$input_file" ] || continue
 
             filename=$(basename "$input_file" .md)
-            output_file="slides/${filename}.html"
+            html_output="slides/${filename}.html"
+            pdf_output="slides/${filename}.pdf"
 
-            marp --html --output "$output_file" "$input_file"
+            marp --html --allow-local-files --output "$html_output" "$input_file"
+            marp --pdf --allow-local-files --output "$pdf_output" "$input_file"
           done
 
       - name: Set up GitHub Pages
