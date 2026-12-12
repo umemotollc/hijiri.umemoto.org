@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "電気通信大学 訪問メモ (1)"
+title: "大学訪問メモ (1)"
 date: 2026-11-05 00:00:00 +0900
 categories: wikimedia, uec
 marp: true
@@ -15,7 +15,7 @@ author: Hijiri UMEMOTO
 }
 </style>
 
-# 電気通信大学 メモ (1)
+# 大学訪問メモ (1)
 
 ### 2026-11-05
 ### 梅本聖 
